@@ -1,0 +1,31 @@
+{:paths ["src"]
+
+ :deps
+ {local/jolt-bytes
+  {:local/root "../jolt-bytes"}}
+
+ :aliases
+ {:test
+  {:extra-paths ["test"]
+   :main-opts ["-m" "jolt.bencode.test-runner" "jolt"]}
+
+  :jvm-test
+  {:extra-paths ["test"]
+   :extra-deps
+   {org.clojure/clojure {:mvn/version "1.12.2"}}
+   :main-opts ["-m" "jolt.bencode.test-runner" "jvm"]}
+
+  :hegel
+  {:extra-paths ["test" "test/hegel"]
+   :extra-deps
+   {io.github.chucklehead-dev/jolt-hegel
+    {:git/url "https://github.com/chucklehead-dev/jolt-hegel.git"
+     :git/sha "e03127174bcaea4ffa1c0cef11bde0efa009e9dc"}}
+   :main-opts ["-m" "jolt.bencode.hegel-runner"]}}
+
+ :tasks
+ {test "bin/jnc -M:test"
+  test-jvm "bin/test-jvm"
+  setup-hegel "bin/jnc -A:hegel -m hegel.install"
+  test-hegel "bin/jnc -M:hegel"}}
+
