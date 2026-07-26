@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+
+root="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+cd "$root/spikes/ansatz-framing-oracle"
+
+exec clojure -Srepro -J-Xmx4g -M:verify

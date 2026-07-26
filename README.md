@@ -57,9 +57,12 @@ bin/test-jvm
 bin/jnc -M:test
 bin/jnc -A:hegel -m hegel.install
 bin/jnc -M:hegel
+bin/verify-models
+bin/verify-ansatz
 ```
 
-The package is not yet published. Its next gates are an exhaustive bounded
-oracle, an Ansatz proof/oracle manifest, Hegel message-and-chunking properties,
-and integration with the external nREPL transport.
-
+The package is not yet published. The bounded model, exhaustive runtime oracle,
+and Hegel message-and-chunking properties are described in
+`docs/PROOFS-AND-ORACLES.md`. The pure framing/commit geometry also has a
+kernel-checked Ansatz artifact. The next gate is integration with the external
+nREPL transport.

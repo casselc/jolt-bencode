@@ -25,7 +25,8 @@
 
  :tasks
  {test "bin/jnc -M:test"
-  test-jvm "bin/test-jvm"
+ test-jvm "bin/test-jvm"
   setup-hegel "bin/jnc -A:hegel -m hegel.install"
-  test-hegel "bin/jnc -M:hegel"}}
-
+  test-hegel "bin/jnc -M:hegel"
+  verify-models "bin/verify-models"
+  verify-ansatz "bin/verify-ansatz"}}
