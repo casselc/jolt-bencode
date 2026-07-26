@@ -59,10 +59,19 @@ bin/jnc -A:hegel -m hegel.install
 bin/jnc -M:hegel
 bin/verify-models
 bin/verify-ansatz
+clojure -Srepro -M:jvm-bench
+bin/jnc -M:bench
 ```
 
 The package is not yet published. The bounded model, exhaustive runtime oracle,
 and Hegel message-and-chunking properties are described in
 `docs/PROOFS-AND-ORACLES.md`. The pure framing/commit geometry also has a
-kernel-checked Ansatz artifact. The next gate is integration with the external
-nREPL transport.
+kernel-checked Ansatz artifact. `docs/PERFORMANCE.md` records the first bounded
+performance baseline.
+
+The external `nrepl` branch `codex/byte-native-bencode` is the first consumer.
+Its client transport retains Cursors across reads and copies only an unread
+partial frame when another socket chunk arrives. Jolt core's built-in nREPL
+server still owns a legacy Latin-1 carrier boundary; replacing that boundary
+must wait until this package has a stable, independently consumable coordinate
+or stdlib placement.

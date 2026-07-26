@@ -21,7 +21,17 @@
    {io.github.chucklehead-dev/jolt-hegel
     {:git/url "https://github.com/chucklehead-dev/jolt-hegel.git"
      :git/sha "e03127174bcaea4ffa1c0cef11bde0efa009e9dc"}}
-   :main-opts ["-m" "jolt.bencode.hegel-runner"]}}
+   :main-opts ["-m" "jolt.bencode.hegel-runner"]}
+
+  :bench
+  {:extra-paths ["bench"]
+   :main-opts ["-m" "jolt.bencode.bench" "jolt"]}
+
+  :jvm-bench
+  {:extra-paths ["bench"]
+   :extra-deps
+   {org.clojure/clojure {:mvn/version "1.12.2"}}
+   :main-opts ["-m" "jolt.bencode.bench" "jvm"]}}
 
  :tasks
  {test "bin/jnc -M:test"
@@ -29,4 +39,6 @@
   setup-hegel "bin/jnc -A:hegel -m hegel.install"
   test-hegel "bin/jnc -M:hegel"
   verify-models "bin/verify-models"
-  verify-ansatz "bin/verify-ansatz"}}
+  verify-ansatz "bin/verify-ansatz"
+  bench "bin/jnc -M:bench"
+  bench-jvm "clojure -Srepro -M:jvm-bench"}}
