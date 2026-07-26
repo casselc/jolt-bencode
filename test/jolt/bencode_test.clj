@@ -39,6 +39,21 @@
     [] ["a" 1 ["nested"]]
     {} {"op" "eval" "id" "7" "status" ["done"]}))
 
+(deftest integers-have-runtime-independent-signed-64-semantics
+  (are [wire value] (= value (:value (decode-text wire)))
+    "i9223372036854775807e" Long/MAX_VALUE
+    "i-9223372036854775808e" Long/MIN_VALUE)
+  (are [wire] (= :integer-overflow (:reason (decode-text wire)))
+    "i9223372036854775808e"
+    "i-9223372036854775809e")
+  (let [error
+        (try
+          (bencode/encode 9223372036854775808)
+          nil
+          (catch Throwable error error))]
+    (is (= :integer-out-of-range
+           (:jolt.bencode/error (ex-data error))))))
+
 (deftest incremental-result-is-transactional
   (let [wire (bencode/encode {"a" 1})
         window (bytes/window wire)

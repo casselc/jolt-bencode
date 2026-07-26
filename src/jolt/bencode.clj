@@ -46,6 +46,10 @@
 (defn- ascii-octets [value]
   (text-octets (str value)))
 
+(defn- signed-64-integer? [value]
+  (and (integer? value)
+       (<= Long/MIN_VALUE value Long/MAX_VALUE)))
+
 (defn- octets->byte-array [values]
   (byte-array (map unchecked-byte values)))
 
@@ -117,7 +121,11 @@
 (defn- encode-value-octets [value]
   (cond
     (integer? value)
-    (concat-octets [105] (ascii-octets value) [101])
+    (if (signed-64-integer? value)
+      (concat-octets [105] (ascii-octets value) [101])
+      (fail! :integer-out-of-range
+             "bencode integers must fit in a signed 64-bit value"
+             {:value value}))
 
     (string? value)
     (encode-text-octets value)
@@ -179,6 +187,22 @@
         roundtrip (.getBytes text "UTF-8")]
     (when (= (seq raw) (seq roundtrip))
       text)))
+
+(defn- parse-signed-64
+  [window digit-start digit-end negative?]
+  (let [limit (if negative? Long/MIN_VALUE (- Long/MAX_VALUE))
+        multiply-limit (quot limit 10)]
+    (loop [index digit-start
+           result 0]
+      (if (= index digit-end)
+        (if negative? result (- result))
+        (let [digit (- (octet window index) 48)]
+          (if (< result multiply-limit)
+            nil
+            (let [multiplied (* result 10)]
+              (if (< multiplied (+ limit digit))
+                nil
+                (recur (inc index) (- multiplied digit))))))))))
 
 (defn- parse-string [window position end {:keys [max-string-bytes]}]
   (let [first-digit (octet window position)]
@@ -255,8 +279,9 @@
                     (invalid :negative-zero payload-start)
 
                     :else
-                    (let [raw (decode-utf8 window payload-start index)
-                          parsed (when raw (parse-long raw))]
+                    (let [parsed
+                          (parse-signed-64
+                           window digit-start index negative?)]
                       (if (nil? parsed)
                         (invalid :integer-overflow payload-start)
                         (ok parsed (inc index)))))
