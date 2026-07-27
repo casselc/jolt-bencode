@@ -65,11 +65,14 @@ clojure -Srepro -M:jvm-bench
 bin/jnc -M:bench
 ```
 
-The package is not yet published. The bounded model, exhaustive runtime oracle,
-and Hegel message-and-chunking properties are described in
+No stable release or tag has been cut; the current public Git coordinate is
+pinned by commit. The bounded model, exhaustive runtime oracle, and Hegel
+message-and-chunking properties are described in
 `docs/PROOFS-AND-ORACLES.md`. The pure framing/commit geometry also has a
 kernel-checked Ansatz artifact. `docs/PERFORMANCE.md` records the first bounded
-performance baseline.
+performance baseline. `docs/PLATFORM-COVERAGE.md` records the hosted JVM,
+Linux, macOS, and native Windows evidence matrix and its remaining
+ARM64-Hegel boundary.
 
 The external `nrepl` branch `codex/byte-native-bencode` is the first consumer.
 Its client transport retains Cursors across reads and copies only an unread
