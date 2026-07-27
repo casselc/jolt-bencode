@@ -1,8 +1,9 @@
 {:paths ["src"]
 
  :deps
- {local/jolt-bytes
-  {:local/root "../jolt-bytes"}}
+ {io.github.casselc/jolt-bytes
+  {:git/url "https://github.com/casselc/jolt-bytes.git"
+   :git/sha "b66826131324df1693c17c5aba01d69e0b2186a5"}}
 
  :aliases
  {:test

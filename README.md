@@ -49,8 +49,10 @@ incomplete and malformed input consume nothing.
 
 ## Development
 
-This package currently consumes the sibling `../jolt-bytes` incubation checkout
-and the local proposal-Jolt fork.
+This package pins the public `casselc/jolt-bytes` incubation branch at
+`b66826131324df1693c17c5aba01d69e0b2186a5` and targets the rebased
+`casselc/jolt` proposal fork at
+`89fe46e8a826b60b69d264fab76c864881055830`.
 
 ```bash
 bin/test-jvm
