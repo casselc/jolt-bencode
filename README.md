@@ -50,9 +50,10 @@ incomplete and malformed input consume nothing.
 ## Development
 
 This package pins the public `casselc/jolt-bytes` incubation branch at
-`b66826131324df1693c17c5aba01d69e0b2186a5` and targets the rebased
+`c34b4d2275240a1efc7630f94cf97880cb905cc9` and targets the rebased
 `casselc/jolt` proposal fork at
-`89fe46e8a826b60b69d264fab76c864881055830`.
+`46e1f74fc14f29283586900ef4b98c45375c0500` (upstream v0.5.7 plus the
+proposal stack).
 
 ```bash
 bin/test-jvm
@@ -71,8 +72,8 @@ message-and-chunking properties are described in
 `docs/PROOFS-AND-ORACLES.md`. The pure framing/commit geometry also has a
 kernel-checked Ansatz artifact. `docs/PERFORMANCE.md` records the first bounded
 performance baseline. `docs/PLATFORM-COVERAGE.md` records the hosted JVM,
-Linux, macOS, and native Windows evidence matrix and its remaining
-ARM64-Hegel boundary.
+Linux, macOS, and native Windows evidence matrix, including the complete
+Windows ARM64 Hegel gate.
 
 The external `nrepl` branch `codex/byte-native-bencode` is the first consumer.
 Its client transport retains Cursors across reads and copies only an unread

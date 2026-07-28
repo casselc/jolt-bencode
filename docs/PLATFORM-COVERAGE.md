@@ -1,15 +1,18 @@
 # Platform coverage
 
-The first hosted cross-platform evidence run is
-[GitHub Actions run 30276173889](https://github.com/casselc/jolt-bencode/actions/runs/30276173889)
-at `d211b9f6d66d373f821e4d3ca9502b9cfd95258f`. All seven jobs completed
+The current hosted cross-platform evidence is
+[GitHub Actions run 30332520165](https://github.com/casselc/jolt-bencode/actions/runs/30332520165)
+at `8129768b0b0540fb06777014aae1eedda8610f74`. All seven jobs completed
 successfully on 2026-07-27.
 
 Every Jolt lane uses the proposal core fork at
-`89fe46e8a826b60b69d264fab76c864881055830`, official Chez Scheme 10.4.1, and
-the public `casselc/jolt-bytes` dependency pinned in `deps.edn`. Source-mode
-Windows execution disables Jolt's AOT cache and invokes native Chez directly
-through `host\chez\cli.ss`.
+`46e1f74fc14f29283586900ef4b98c45375c0500`, official Chez Scheme 10.4.1,
+public `casselc/jolt-bytes` at
+`c34b4d2275240a1efc7630f94cf97880cb905cc9`, and public
+`chucklehead-dev/jolt-hegel` at
+`c406e6a85e9902dd89a42a3abce3d6161e5cd406`. Source-mode Windows execution
+disables Jolt's AOT cache and invokes native Chez directly through
+`host\chez\cli.ss`.
 
 | Target | Runtime evidence | Property/proof evidence |
 | --- | --- | --- |
@@ -19,7 +22,7 @@ through `host\chez\cli.ss`.
 | Jolt, macOS arm64 | Same complete codec suite | Same complete Hegel suite |
 | Jolt, macOS x86-64 | Same complete codec suite | Same complete Hegel suite using libhegel 0.30.1 built from its pinned source because no release asset exists for this target |
 | Jolt, Windows x86-64 | Same complete codec suite in native source mode | Same complete Hegel suite |
-| Jolt, Windows ARM64 | All 13 tests and 109,209 assertions in native `tarm64nt` source mode | The exhaustive suite exercises the same checked-in framing/oracle fixtures; native Hegel is not yet claimed |
+| Jolt, Windows ARM64 | All 13 tests and 109,209 assertions in native `tarm64nt` source mode | Same complete Hegel suite, including native download and in-process checksum verification of libhegel 0.30.1 |
 
 The runtime assertions cover valid nREPL-profile values, exact frame
 boundaries, incomplete-input atomicity, malformed and noncanonical input,
@@ -35,7 +38,8 @@ deliberately consuming incomplete-input control shrinks reproducibly to
   itself.
 - The Windows jobs establish native source-mode behavior, not packaged `jolt`
   binaries or AOT output.
-- Windows ARM64 Hegel remains withheld until jolt-hegel can verify downloaded
-  artifacts without depending on the unavailable `Get-FileHash` cmdlet. The
-  codec suite is independent of that installer and therefore remains gating.
+- The Windows ARM64 lane fails closed unless the hosted runner identifies
+  ARM64 and Chez reports `machine-type` `tarm64nt`. It then verifies the
+  downloaded libhegel artifact in-process and runs all 1,500 generated codec
+  cases plus the non-flaky failure-atomicity shrink control.
 - This is the nREPL text profile, not a general binary-bencode object model.
